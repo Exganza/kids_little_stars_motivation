@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نجوم النجاح - لوحة المكافآت</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:'Arial',sans-serif;
+            background:linear-gradient(135deg,#ff9a9e 0%,#fecfef 50%,#fecfef 100%);
+            min-height:100vh;
+            padding:20px;
+            color:#333;
+        }
+        .container{max-width:1200px;margin:0 auto;}
+        h1{
+            text-align:center;
+            color:#ff6b6b;
+            font-size:2.5em;
+            margin-bottom:30px;
+            text-shadow:2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .columns{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:20px;
+        }
+        .column{
+            background:#fff;
+            border-radius:20px;
+            padding:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+            transition:transform 0.3s ease;
+            position:relative;
+        }
+        .column:hover{transform:translateY(-10px);}
+        .name-wrapper{
+            display:flex;
+            gap:10px;
+            align-items:center;
+            margin-bottom:15px;
+        }
+        .name-input{
+            flex:1;
+            padding:8px 10px;
+            border-radius:10px;
+            border:2px solid #4ecdc4;
+            font-size:1.1em;
+            text-align:center;
+        }
+        .stars-area{
+            min-height:220px;
+            border:3px dashed #ffeb3b;
+            border-radius:15px;
+            padding:20px;
+            background:linear-gradient(180deg,#fff 0%,#f8f9fa 100%);
+            display:flex;
+            flex-wrap:wrap;
+            gap:10px;
+            justify-content:center;
+            align-items:center;
+        }
+        .star{
+            width:60px;
+            height:60px;
+            background:linear-gradient(45deg,#ffd700,#ffed4e);
+            clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+            cursor:grab;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:2em;
+            color:#ff6b35;
+            box-shadow:0 5px 15px rgba(255,215,0,0.4);
+            transition:all 0.3s ease;
+            user-select:none;
+        }
+        .star:active{cursor:grabbing;}
+        .star:hover{
+            transform:scale(1.1);
+            box-shadow:0 8px 25px rgba(255,215,0,0.6);
+        }
+        .buttons-row{
+            display:flex;
+            gap:10px;
+            margin-top:10px;
+        }
+        .btn{
+            flex:1;
+            padding:10px;
+            border:none;
+            border-radius:12px;
+            color:#fff;
+            font-size:1.05em;
+            cursor:pointer;
+            box-shadow:0 5px 15px rgba(0,0,0,0.15);
+            transition:all 0.2s ease;
+        }
+        .btn-add{
+            background:linear-gradient(45deg,#4ecdc4,#44a08d);
+        }
+        .btn-remove{
+            background:linear-gradient(45deg,#ff6b6b,#ff8e8e);
+        }
+        .btn:hover{
+            transform:scale(1.03);
+            box-shadow:0 8px 20px rgba(0,0,0,0.25);
+        }
+        .counter-badge{
+            position:absolute;
+            top:15px;
+            left:15px;
+            background:#ff4757;
+            color:#fff;
+            border-radius:20px;
+            padding:4px 10px;
+            font-size:0.9em;
+            font-weight:bold;
+        }
+        @media(max-width:768px){
+            .columns{grid-template-columns:1fr;}
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌟 نجوم النجاح 🌟</h1>
+    <div class="columns">
+        <div class="column" data-child="1">
+            <div class="counter-badge" id="count1">0 ⭐</div>
+            <div class="name-wrapper">
+                <input class="name-input" id="name1" placeholder="اكتب اسم الطفل هنا">
+            </div>
+            <div class="stars-area" id="stars1"></div>
+            <div class="buttons-row">
+                <button class="btn btn-add" onclick="addStarTo(1)">إضافة نجمة 🎁</button>
+                <button class="btn btn-remove" onclick="removeStarFrom(1)">حذف نجمة ❌</button>
+            </div>
+        </div>
+
+        <div class="column" data-child="2">
+            <div class="counter-badge" id="count2">0 ⭐</div>
+            <div class="name-wrapper">
+                <input class="name-input" id="name2" placeholder="اكتب اسم الطفل هنا">
+            </div>
+            <div class="stars-area" id="stars2"></div>
+            <div class="buttons-row">
+                <button class="btn btn-add" onclick="addStarTo(2)">إضافة نجمة 🎁</button>
+                <button class="btn btn-remove" onclick="removeStarFrom(2)">حذف نجمة ❌</button>
+            </div>
+        </div>
+
+        <div class="column" data-child="3">
+            <div class="counter-badge" id="count3">0 ⭐</div>
+            <div class="name-wrapper">
+                <input class="name-input" id="name3" placeholder="اكتب اسم الطفل هنا">
+            </div>
+            <div class="stars-area" id="stars3"></div>
+            <div class="buttons-row">
+                <button class="btn btn-add" onclick="addStarTo(3)">إضافة نجمة 🎁</button>
+                <button class="btn btn-remove" onclick="removeStarFrom(3)">حذف نجمة ❌</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    const areas = document.querySelectorAll('.stars-area');
+    let draggedStar = null;
+
+    function createStar() {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.draggable = true;
+        star.textContent = '⭐';
+
+        star.addEventListener('dragstart', (e) => {
+            draggedStar = star;
+            e.target.style.opacity = '0.5';
+        });
+        star.addEventListener('dragend', (e) => {
+            e.target.style.opacity = '1';
+            draggedStar = null;
+            updateCounters();
+        });
+
+        return star;
+    }
+
+    areas.forEach(area => {
+        area.addEventListener('dragover', e => e.preventDefault());
+        area.addEventListener('drop', e => {
+            e.preventDefault();
+            if (draggedStar) {
+                area.appendChild(draggedStar);
+                updateCounters();
+            }
+        });
+    });
+
+    function addStarTo(columnIndex) {
+        const area = document.getElementById('stars' + columnIndex);
+        area.appendChild(createStar());
+        updateCounters();
+    }
+
+    function removeStarFrom(columnIndex) {
+        const area = document.getElementById('stars' + columnIndex);
+        if (area.lastElementChild) {
+            area.removeChild(area.lastElementChild); // إزالة آخر نجمة [web:73]
+            updateCounters();
+        }
+    }
+
+    function updateCounters() {
+        areas.forEach((area, index) => {
+            const count = area.children.length;
+            const badge = document.getElementById('count' + (index + 1));
+            badge.textContent = count + ' ⭐';
+        });
+    }
+
+    // عند أي ريفرش، بما أننا لا نستخدم localStorage فالصفحة تبدأ من الصفر [web:72][web:71]
+</script>
+</body>
+</html>

@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة نجوم الأطفال</title>
+    <style>
+        *{margin:0;padding:0;box-sizing:border-box;}
+        body{
+            font-family:'Arial',sans-serif;
+            background:linear-gradient(135deg,#ff9a9e 0%,#fecfef 50%,#fecfef 100%);
+            min-height:100vh;
+            padding:20px;
+            color:#333;
+        }
+        .container{max-width:1200px;margin:0 auto;}
+        h1{
+            text-align:center;
+            color:#ff6b6b;
+            font-size:2.3em;
+            margin-bottom:20px;
+            text-shadow:2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .toolbar{
+            display:flex;
+            justify-content:center;
+            gap:10px;
+            margin-bottom:20px;
+        }
+        .toolbar button{
+            padding:10px 18px;
+            border:none;
+            border-radius:12px;
+            font-size:1em;
+            cursor:pointer;
+            color:#fff;
+            box-shadow:0 5px 15px rgba(0,0,0,0.15);
+            transition:all 0.2s ease;
+        }
+        .btn-add-child{
+            background:linear-gradient(45deg,#4ecdc4,#44a08d);
+        }
+        .btn-delete-mode{
+            background:linear-gradient(45deg,#ff6b6b,#ff8e8e);
+        }
+        .toolbar button:hover{
+            transform:scale(1.03);
+            box-shadow:0 8px 20px rgba(0,0,0,0.25);
+        }
+        .columns{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+            gap:20px;
+        }
+        .column{
+            background:#fff;
+            border-radius:20px;
+            padding:20px;
+            box-shadow:0 10px 30px rgba(0,0,0,0.2);
+            transition:transform 0.3s ease;
+            position:relative;
+        }
+        .column:hover{transform:translateY(-8px);}
+        .name-wrapper{
+            display:flex;
+            gap:10px;
+            align-items:center;
+            margin-bottom:15px;
+        }
+        .name-input{
+            flex:1;
+            padding:8px 10px;
+            border-radius:10px;
+            border:2px solid #4ecdc4;
+            font-size:1.05em;
+            text-align:center;
+        }
+        .stars-area{
+            min-height:180px;
+            border:3px dashed #ffeb3b;
+            border-radius:15px;
+            padding:15px;
+            background:linear-gradient(180deg,#fff 0%,#f8f9fa 100%);
+            display:flex;
+            flex-wrap:wrap;
+            gap:8px;
+            justify-content:center;
+            align-items:center;
+        }
+        .star{
+            width:48px;
+            height:48px;
+            background:linear-gradient(45deg,#ffd700,#ffed4e);
+            clip-path:polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+            cursor:grab;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            font-size:1.5em;
+            color:#ff6b35;
+            box-shadow:0 5px 15px rgba(255,215,0,0.4);
+            transition:all 0.3s ease;
+            user-select:none;
+        }
+        .star:active{cursor:grabbing;}
+        .star:hover{
+            transform:scale(1.08);
+            box-shadow:0 8px 25px rgba(255,215,0,0.6);
+        }
+        .buttons-row{
+            display:flex;
+            gap:8px;
+            margin-top:10px;
+        }
+        .btn{
+            flex:1;
+            padding:8px;
+            border:none;
+            border-radius:10px;
+            color:#fff;
+            font-size:0.95em;
+            cursor:pointer;
+            box-shadow:0 4px 12px rgba(0,0,0,0.15);
+            transition:all 0.2s ease;
+        }
+        .btn-add-star{background:linear-gradient(45deg,#4ecdc4,#44a08d);}
+        .btn-remove-star{background:linear-gradient(45deg,#ff6b6b,#ff8e8e);}
+        .btn:hover{
+            transform:scale(1.03);
+            box-shadow:0 7px 18px rgba(0,0,0,0.2);
+        }
+        .counter-badge{
+            position:absolute;
+            top:15px;
+            left:15px;
+            background:#ff4757;
+            color:#fff;
+            border-radius:20px;
+            padding:4px 10px;
+            font-size:0.85em;
+            font-weight:bold;
+        }
+        .delete-icon{
+            position:absolute;
+            top:10px;
+            right:10px;
+            width:26px;
+            height:26px;
+            border-radius:50%;
+            border:none;
+            background:#ff6b6b;
+            color:#fff;
+            font-size:1.1em;
+            cursor:pointer;
+            display:none; /* تظهر فقط في وضع الحذف */
+            align-items:center;
+            justify-content:center;
+            box-shadow:0 4px 10px rgba(0,0,0,0.2);
+        }
+        .delete-mode .delete-icon{
+            display:flex;
+        }
+        @media(max-width:600px){
+            h1{font-size:1.8em;}
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h1>🌟 لوحة نجوم الأطفال 🌟</h1>
+
+    <div class="toolbar">
+        <button class="btn-add-child" onclick="addChild()">➕ إضافة طفل</button>
+        <button id="deleteModeBtn" class="btn-delete-mode" onclick="toggleDeleteMode()">🗑️ وضع حذف طفل</button>
+    </div>
+
+    <div id="columns" class="columns">
+        <!-- الأعمدة تُنشأ ديناميكياً من جافاسكربت -->
+    </div>
+</div>
+
+<script>
+    let childCount = 0;
+    let deleteMode = false;
+    const columnsContainer = document.getElementById('columns');
+    const deleteModeBtn = document.getElementById('deleteModeBtn');
+
+    let draggedStar = null;
+
+    function createStar() {
+        const star = document.createElement('div');
+        star.className = 'star';
+        star.draggable = true;
+        star.textContent = '⭐';
+
+        star.addEventListener('dragstart', e => {
+            draggedStar = star;
+            e.target.style.opacity = '0.5';
+        });
+        star.addEventListener('dragend', e => {
+            e.target.style.opacity = '1';
+            draggedStar = null;
+            updateCounters();
+        });
+
+        return star;
+    }
+
+    function createChildColumn(index) {
+        const col = document.createElement('div');
+        col.className = 'column';
+        col.dataset.childId = index;
+
+        const counter = document.createElement('div');
+        counter.className = 'counter-badge';
+        counter.id = `count-${index}`;
+        counter.textContent = '0 ⭐';
+
+        const deleteIcon = document.createElement('button');
+        deleteIcon.className = 'delete-icon';
+        deleteIcon.textContent = '−';
+        deleteIcon.addEventListener('click', () => {
+            if (deleteMode) {
+                columnsContainer.removeChild(col); // remove card [web:92]
+                updateCounters();
+            }
+        });
+
+        const nameWrapper = document.createElement('div');
+        nameWrapper.className = 'name-wrapper';
+
+        const nameInput = document.createElement('input');
+        nameInput.className = 'name-input';
+        nameInput.placeholder = 'اكتب اسم الطفل هنا';
+
+        nameWrapper.appendChild(nameInput);
+
+        const starsArea = document.createElement('div');
+        starsArea.className = 'stars-area';
+        starsArea.id = `stars-${index}`;
+
+        starsArea.addEventListener('dragover', e => e.preventDefault());
+        starsArea.addEventListener('drop', e => {
+            e.preventDefault();
+            if (draggedStar) {
+                starsArea.appendChild(draggedStar);
+                updateCounters();
+            }
+        });
+
+        const buttonsRow = document.createElement('div');
+        buttonsRow.className = 'buttons-row';
+
+        const addBtn = document.createElement('button');
+        addBtn.className = 'btn btn-add-star';
+        addBtn.textContent = 'إضافة نجمة 🎁';
+        addBtn.addEventListener('click', () => {
+            starsArea.appendChild(createStar());
+            updateCounters();
+        });
+
+        const removeBtn = document.createElement('button');
+        removeBtn.className = 'btn btn-remove-star';
+        removeBtn.textContent = 'حذف نجمة ❌';
+        removeBtn.addEventListener('click', () => {
+            if (starsArea.lastElementChild) {
+                starsArea.removeChild(starsArea.lastElementChild);
+                updateCounters();
+            }
+        });
+
+        buttonsRow.appendChild(addBtn);
+        buttonsRow.appendChild(removeBtn);
+
+        col.appendChild(counter);
+        col.appendChild(deleteIcon);
+        col.appendChild(nameWrapper);
+        col.appendChild(starsArea);
+        col.appendChild(buttonsRow);
+
+        return col;
+    }
+
+    function addChild() {
+        childCount += 1;
+        const column = createChildColumn(childCount);
+        columnsContainer.appendChild(column);
+        updateCounters();
+        applyDeleteModeClass();
+    }
+
+    function toggleDeleteMode() {
+        deleteMode = !deleteMode;
+        if (deleteMode) {
+            deleteModeBtn.textContent = '✅ إنهاء وضع الحذف';
+        } else {
+            deleteModeBtn.textContent = '🗑️ وضع حذف طفل';
+        }
+        applyDeleteModeClass();
+    }
+
+    function applyDeleteModeClass() {
+        const columns = columnsContainer.querySelectorAll('.column');
+        columns.forEach(col => {
+            if (deleteMode) {
+                col.classList.add('delete-mode');
+            } else {
+                col.classList.remove('delete-mode');
+            }
+        });
+    }
+
+    function updateCounters() {
+        const columns = columnsContainer.querySelectorAll('.column');
+        columns.forEach(col => {
+            const id = col.dataset.childId;
+            const area = col.querySelector('.stars-area');
+            const countBadge = col.querySelector('.counter-badge');
+            const count = area ? area.children.length : 0;
+            countBadge.textContent = `${count} ⭐`;
+        });
+    }
+
+    // بداية العمل: طفلين افتراضياً
+    window.addEventListener('load', () => {
+        addChild();
+        addChild();
+    });
+</script>
+</body>
+</html>
